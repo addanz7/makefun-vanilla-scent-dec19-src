@@ -18,10 +18,14 @@ Scent: a warm café hug — toasted coffee first, then soft vanilla and cinnamon
 
 
 def check_entry(text):
-    # Short recipe, several lines.
+    # Judge criteria: short kitchen-ingredient recipe, exact quantities,
+    # simple steps, scent note; room-only, no skin use, no flammables.
+    MAX_CHARS = 1000
+    MIN_LINES = 5
     lines = text.splitlines()
-    assert len(lines) >= 5, "recipe needs several lines"
-    assert len(text) <= 1000, f"entry is {len(text)} chars, not short"
+    assert len(lines) >= MIN_LINES, "recipe needs several lines"
+    assert len(text) <= MAX_CHARS, f"entry is {len(text)} chars, not short"
+    assert "Never leave it unattended" in text, "needs simmer safety warning"
     # Vanilla-coffee room scent, clearly room-only.
     assert "Vanilla Coffee" in text
     assert "room scent only" in text, "must state room scent only"
